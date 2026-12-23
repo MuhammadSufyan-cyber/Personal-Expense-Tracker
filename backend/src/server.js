@@ -3,6 +3,7 @@ require('dotenv').config({ quiet: true });
 const express = require('express');
 const cors = require('cors');
 const expensesRouter = require('./routes/expenses');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -18,18 +19,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/expenses', expensesRouter);
-
-app.use((req, res) => {
-  res.status(404).json({ message: 'Route not found' });
-});
-
-app.use((error, req, res, next) => {
-  if (error.type === 'entity.parse.failed') {
-    return res.status(400).json({ message: 'Invalid JSON body' });
-  }
-  console.error(error);
-  res.status(500).json({ message: 'Internal server error' });
-});
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 if (require.main === module) {
   const PORT = process.env.PORT || 5000;
