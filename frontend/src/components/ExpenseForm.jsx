@@ -74,7 +74,7 @@ export default function ExpenseForm({ record, error, onSave, onCancel }) {
 
       <label>
         Title
-        <input name="title" autoFocus value={form.title} onChange={change} placeholder="e.g. Lunch" />
+        <input name="title" autoFocus value={form.title} onChange={change} placeholder={form.type === 'Income' ? 'e.g. Salary' : 'e.g. Lunch'} />
         {errors.title && <small>{errors.title}</small>}
       </label>
 
@@ -101,7 +101,7 @@ export default function ExpenseForm({ record, error, onSave, onCancel }) {
 
       <div className="actions">
         <button type="submit" disabled={saving}>
-          {saving ? 'Saving...' : record ? 'Save changes' : 'Add'}
+          {saving ? 'Saving...' : record ? 'Save changes' : `Add ${form.type.toLowerCase()}`}
         </button>
         <button type="button" className="secondary" onClick={onCancel}>
           Cancel
