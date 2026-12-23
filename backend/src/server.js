@@ -2,6 +2,7 @@ require('dotenv').config({ quiet: true });
 
 const express = require('express');
 const cors = require('cors');
+const expensesRouter = require('./routes/expenses');
 
 const app = express();
 
@@ -15,6 +16,8 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({ message: 'Personal Expense Tracker API is running' });
 });
+
+app.use('/api/expenses', expensesRouter);
 
 app.use((req, res) => {
   res.status(404).json({ message: 'Route not found' });
